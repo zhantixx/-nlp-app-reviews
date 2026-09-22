@@ -8,3 +8,4 @@ models/*.model
 models/*.bin
 models/*.vec
 .idea/
+models/lid.176.bin
