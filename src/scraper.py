@@ -14,7 +14,8 @@ GOOGLE_PLAY_APPS = {
     'Kaspi_ru': {'package': 'kz.kaspi.mobile', 'lang': 'ru', 'country': 'kz'},
     'Kaspi_kk': {'package': 'kz.kaspi.mobile', 'lang': 'kk', 'country': 'kz'},
     'WhatsApp_ru': {'package': 'com.whatsapp', 'lang': 'ru', 'country': 'kz'},
-    'WhatsApp_en': {'package': 'com.whatsapp', 'lang': 'en', 'country': 'us'},
+    'Duolingo_en': {'package': 'com.duolingo', 'lang': 'en', 'country': 'us'},
+    'PayPal_en': {'package': 'com.paypal.android.p2pmobile', 'lang': 'en', 'country': 'us'},
 }
 
 APP_STORE_APPS = {
@@ -22,7 +23,7 @@ APP_STORE_APPS = {
     'ClashRoyale': {'app_name': 'clash-royale', 'app_id': '1053012308', 'country': 'us'},
 }
 
-REVIEWS_COUNT = 5000
+REVIEWS_COUNT = 10000
 
 KAZAKH_SPECIFIC_LETTERS = set('әғқңөұүі') | {'\u04bb'}
 
