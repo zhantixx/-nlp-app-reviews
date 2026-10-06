@@ -6,9 +6,6 @@ from google_play_scraper import reviews, Sort
 from app_store_scraper import AppStore
 
 
-# ==========================================
-# НАСТРОЙКИ ПРИЛОЖЕНИЙ
-# ==========================================
 
 GOOGLE_PLAY_APPS = {
     'Kaspi_ru': {'package': 'kz.kaspi.mobile', 'lang': 'ru', 'country': 'kz'},
@@ -27,9 +24,6 @@ REVIEWS_COUNT = 10000
 
 KAZAKH_SPECIFIC_LETTERS = set('әғқңөұүі') | {'\u04bb'}
 
-# ==========================================
-# ПУТИ — независимы от того, откуда запускается скрипт
-# ==========================================
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, '..', 'models', 'lid.176.bin')
@@ -38,10 +32,6 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 LANG_MODEL = fasttext.load_model(MODEL_PATH)
 
-
-# ==========================================
-# СБОР ОТЗЫВОВ
-# ==========================================
 
 def scrape_google_play():
     all_reviews = []
@@ -87,10 +77,6 @@ def scrape_app_store():
     return pd.DataFrame(all_reviews)
 
 
-# ==========================================
-# ОПРЕДЕЛЕНИЕ ЯЗЫКА
-# ==========================================
-
 def detect_language(text):
     text = str(text).replace('\n', ' ').strip()
     if len(text) < 3:
@@ -116,9 +102,6 @@ def add_language_column(df):
     return df
 
 
-# ==========================================
-# ОСНОВНОЙ ПАЙПЛАЙН
-# ==========================================
 
 if __name__ == '__main__':
     gp_df = scrape_google_play()
