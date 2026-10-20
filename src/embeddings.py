@@ -46,6 +46,31 @@ def most_similar_safe(model, word, topn=10):
     except KeyError:
         return None
 
+
+def document_vector(tokens, model):
+    """Returns the mean embedding vector for one tokenized document."""
+    vectors = []
+    for token in tokens:
+        try:
+            vectors.append(model.wv[token])
+        except KeyError:
+            continue
+
+    if not vectors:
+        return np.zeros(model.vector_size)
+
+    return np.mean(vectors, axis=0)
+
+
+def build_document_vectors(df, model, token_column='tokens'):
+    """Builds one averaged embedding vector per row of a dataframe."""
+    tokens_series = df[token_column]
+    if len(tokens_series) and isinstance(tokens_series.iloc[0], str):
+        tokens_series = tokens_series.apply(ast.literal_eval)
+
+    return np.vstack([document_vector(tokens, model) for tokens in tokens_series])
+
+
 def get_top_vocabulary(sentences, top_n=200, min_len=3):
     all_words = [w for sent in sentences for w in sent if len(w) >= min_len]
     counter = Counter(all_words)
