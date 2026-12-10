@@ -2,10 +2,13 @@ venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-data/raw/*.csv
-data/processed/*.csv
 models/*.model
 models/*.bin
 models/*.vec
 .idea/
 models/lid.176.bin
+
+# Временные сборки и проверки документов/презентаций
+.codex_build/
+tmp/
+models/*.npy

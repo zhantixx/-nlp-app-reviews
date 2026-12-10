@@ -1,0 +1,3 @@
+# Дополнения к requirements.txt для notebooks/week8_transformer_attention.ipynb
+torch>=2.4,<3
+transformers>=4.44,<5

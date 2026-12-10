@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PikirLens</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="topbar">
+        <div class="identity">
+          <span class="logo" aria-hidden="true">P<span>✦</span></span>
+          <div><h1>PikirLens</h1><p>Анализ отзывов</p></div>
+        </div>
+        <span id="status" class="connection" role="status">Проверка…</span>
+      </header>
+
+      <nav class="modeTabs" aria-label="Режим анализа">
+        <button id="pageTab" class="modeTab active" type="button" aria-pressed="true">Отзывы на странице</button>
+        <button id="singleTab" class="modeTab" type="button" aria-pressed="false">Один отзыв</button>
+      </nav>
+
+      <section id="pageMode" class="pageMode" aria-label="Отзывы на странице">
+        <button id="collectButton" type="button" class="primary">Собрать и разделить отзывы <span aria-hidden="true">→</span></button>
+        <p class="hint">Берём отзывы, уже загруженные на открытой странице. Для остальных сначала прокрутите список отзывов.</p>
+        <div id="pageResult" class="pageResult" hidden>
+          <div class="overview">
+            <div><span>Найдено отзывов</span><strong id="totalCount">0</strong></div>
+            <div class="good"><span>Положительных</span><strong id="positiveCount">0</strong></div>
+            <div class="bad"><span>Отрицательных</span><strong id="negativeCount">0</strong></div>
+          </div>
+          <label for="reviewSearch">Найти в отзывах</label>
+          <input id="reviewSearch" type="search" placeholder="Слово или фраза">
+          <div class="filterBox">
+            <label for="sentimentFilter">Тональность</label>
+            <select id="sentimentFilter"><option value="all">Все</option><option value="positive">Положительные</option><option value="negative">Отрицательные</option></select>
+            <label for="topicFilter">Тема</label>
+            <select id="topicFilter"><option value="all">Все темы</option></select>
+          </div>
+          <div id="topicSummary" class="topicSummary"></div>
+          <div class="listHeading"><strong>Отзывы</strong><span id="shownCount"></span></div>
+          <div id="reviewList" class="reviewList"></div>
+        </div>
+      </section>
+
+      <section id="singleMode" class="composer" aria-label="Ввод отзыва" hidden>
+        <label for="reviewInput">Текст отзыва</label>
+        <textarea id="reviewInput" maxlength="2000" rows="5" placeholder="Например: Приложение удобное, переводы работают быстро."></textarea>
+        <div class="composerFoot">
+          <span id="characterCount">0 / 2000</span>
+          <button id="selectionButton" type="button" class="textButton">↙ Взять выделенное</button>
+        </div>
+        <button id="analyzeButton" type="button" class="primary">Анализировать <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <div class="resultTop">
+          <span class="sectionLabel">РЕЗУЛЬТАТ АНАЛИЗА</span>
+          <span class="modelBadge">RuBERT</span>
+        </div>
+        <div class="verdict">
+          <span id="verdictIcon" class="verdictIcon" aria-hidden="true">✦</span>
+          <div><strong id="sentiment"></strong><p>Уверенность модели <b id="confidence"></b></p></div>
+        </div>
+        <div class="probabilities">
+          <div class="probHead"><span>Положительный</span><b id="positiveScore"></b></div>
+          <div class="bar"><i id="positiveMeter"></i></div>
+          <div class="probHead"><span>Отрицательный</span><b id="negativeScore"></b></div>
+          <div class="bar"><i id="negativeMeter"></i></div>
+        </div>
+        <p id="truncationNote" class="truncation" hidden>Длинный текст мог быть сокращён до первых 128 токенов.</p>
+      </section>
+
+      <p id="message" class="message" role="alert" hidden></p>
+      <footer><span class="privacyDot" aria-hidden="true"></span>Текст обрабатывается локально. Тональность определяет BERT, тему — правила по словам.</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
