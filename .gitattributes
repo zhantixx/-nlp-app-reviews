@@ -1,1 +1,2 @@
 models/week11_rubert_tiny2_selected/model.safetensors filter=lfs diff=lfs merge=lfs -text
+data/**/*.csv -text
